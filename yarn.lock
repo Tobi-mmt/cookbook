@@ -1474,11 +1474,11 @@
     execa "5.1.1"
 
 "@vercel/functions@^3.9.9":
-  version "3.11.3"
-  resolved "https://registry.yarnpkg.com/@vercel/functions/-/functions-3.11.3.tgz#2e85ec582ddd1fcf118e80721fd9d0bdec28f9b4"
-  integrity sha512-WOOYeJXbA1CeqQzCu9JLCJQnNdisrGpNgS3K5qSTyMPsXlfs4y47S3EiRCyDPYw6vajPoqQffbFI05zgjYIJcQ==
+  version "3.12.0"
+  resolved "https://registry.yarnpkg.com/@vercel/functions/-/functions-3.12.0.tgz#5bc19a3a09518fbd96088327c79380c4a92e8cd9"
+  integrity sha512-nblcv/WNBBgiqPbD0bYywmPsQ8gYzfqDmuWFHnGSoD1kkO29C6AfTyQ5ZBpv0mpeaw9XK5dkfMvWAyw8TBogyA==
   dependencies:
-    "@vercel/oidc" "4.0.9"
+    "@vercel/oidc" "5.0.0"
 
 "@vercel/nft@^1.10.2":
   version "1.11.0"
@@ -1498,14 +1498,13 @@
     picomatch "^4.0.4"
     resolve-from "^5.0.0"
 
-"@vercel/oidc@4.0.9":
-  version "4.0.9"
-  resolved "https://registry.yarnpkg.com/@vercel/oidc/-/oidc-4.0.9.tgz#fdfc2c3d29c86df04bfb2349b9e5b104f0cf03ef"
-  integrity sha512-LBNEPlKHv3ZAhOX2Dcj1hrxdmqYrdzxukGltouKbyjU8IeJvAFSuOHn5X0ZWg0qG2huANcgrHAb03giWeUyubQ==
+"@vercel/oidc@5.0.0":
+  version "5.0.0"
+  resolved "https://registry.yarnpkg.com/@vercel/oidc/-/oidc-5.0.0.tgz#92425356cf6b6b4c7d644a8e59e021df9df86237"
+  integrity sha512-lDKpcgVemApinr+DfFd3LYUac9yarx+Q/I0yJpdSfTdYQMK/Qso7BBYIc1YIgo6czRnpBi3hZTGBrmOrm/A+Xg==
   dependencies:
     "@vercel/cli-config" "0.4.0"
     "@vercel/cli-exec" "1.0.1"
-    jose "^5.9.6"
 
 "@vercel/oidc@^3.6.1":
   version "3.8.10"
@@ -1933,10 +1932,19 @@ core-util-is@1.0.2:
   resolved "https://registry.yarnpkg.com/core-util-is/-/core-util-is-1.0.2.tgz#b5fd54220aa2bc5ab57aab7140c940754503c1a7"
   integrity sha512-3lqz5YjWTYnW6dlDa5TLaTCcShfar1e40rmcJVwCBJC6mWlFuj0eCHIElmG1g5kyuJ/GD+8Wn4FFCcz4gJPfaQ==
 
-cross-spawn@^7.0.0, cross-spawn@^7.0.3, cross-spawn@^7.0.6:
+cross-spawn@^7.0.0, cross-spawn@^7.0.6:
   version "7.0.6"
   resolved "https://registry.yarnpkg.com/cross-spawn/-/cross-spawn-7.0.6.tgz#8a58fe78f00dcd70c370451759dfbfaf03e8ee9f"
   integrity sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==
+  dependencies:
+    path-key "^3.1.0"
+    shebang-command "^2.0.0"
+    which "^2.0.1"
+
+cross-spawn@^7.0.3:
+  version "7.1.2"
+  resolved "https://registry.yarnpkg.com/cross-spawn/-/cross-spawn-7.1.2.tgz#3e2739b30512a074fd9d40681f087ec1dc961f43"
+  integrity sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==
   dependencies:
     path-key "^3.1.0"
     shebang-command "^2.0.0"
