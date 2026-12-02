@@ -38,14 +38,15 @@ describe('link preview', () => {
 		}
 	});
 
-	test('reads title and image from recipe data before Open Graph', () => {
+	test('reads title, image and ingredients from recipe data before Open Graph', () => {
 		const html = `<html><head><title>Seite</title>
 			<meta property="og:title" content="OG Titel"><meta property="og:image" content="/og.jpg">
-			<script type="application/ld+json">{"@type":"Recipe","name":"Pasta alla Norma","image":"https://cdn.example.com/norma.jpg","recipeIngredient":["Aubergine"]}</script>
+			<script type="application/ld+json">{"@type":"Recipe","name":"Pasta alla Norma","image":"https://cdn.example.com/norma.jpg","recipeYield":"4 Portionen","recipeIngredient":["2  Auberginen","400 g Spaghetti"]}</script>
 			</head></html>`;
 		expect(readLinkPreview(html, 'https://example.com/norma')).toEqual({
 			title: 'Pasta alla Norma',
-			imageUrl: 'https://cdn.example.com/norma.jpg'
+			imageUrl: 'https://cdn.example.com/norma.jpg',
+			ingredients: { yield: '4 Portionen', items: ['2 Auberginen', '400 g Spaghetti'] }
 		});
 	});
 
@@ -55,17 +56,18 @@ describe('link preview', () => {
 				'<meta property="og:title" content="  Schnelle   Suppe "><meta property="og:image" content="/bild.jpg">',
 				'https://www.example.com/a'
 			)
-		).toEqual({ title: 'Schnelle Suppe', imageUrl: 'https://www.example.com/bild.jpg' });
+		).toMatchObject({ title: 'Schnelle Suppe', imageUrl: 'https://www.example.com/bild.jpg' });
 		expect(readLinkPreview('<title>Nur Titel</title>', 'https://example.com/')).toEqual({
 			title: 'Nur Titel',
-			imageUrl: null
+			imageUrl: null,
+			ingredients: { yield: null, items: [] }
 		});
 		expect(
 			readLinkPreview(
 				'<meta property="og:image" content="http://127.0.0.1/x.jpg">',
 				'https://www.example.com/'
 			)
-		).toEqual({ title: 'example.com', imageUrl: null });
+		).toMatchObject({ title: 'example.com', imageUrl: null });
 	});
 
 	test('signs the addresses of preview images', () => {

@@ -49,6 +49,7 @@ Change `src/lib/server/db/schema.ts`, then run `yarn db:generate` to create a mi
 | `/anmelden`, `/willkommen` | Sign in or register, choose a username               |
 | `/konto`                   | Account, passkeys, export, deletion                  |
 | `/wochenplan`              | The private week planner, `…/2026-49` for a week     |
+| `/einkaufsliste?…`         | Signed shopping list of a week planner for Bring!    |
 | `/einladung/{token}`       | Join a cookbook or a week planner                    |
 | `/widerspruch/{case}`      | Appeal against a decision of the moderation          |
 | `/admin`                   | Moderation and administration, admins with passkey   |
@@ -68,6 +69,7 @@ Every deployment starts with an empty cache. Therefore `/api/warm-cache` renders
 - Entries are saved one by one through `/api/wochenplan/eintraege`, so two people can plan at the same time. Removed entries keep `deleted_at` for „Rückgängig“, the nightly job deletes them after a day.
 - For a link the server reads title and image of the page (`src/lib/server/linkPreview.ts`) and stores only the address of the image. `/api/wochenplan/bild` fetches and shrinks it to a 160 px WebP, cached by the CDN for a week and never stored. The address is signed with `BETTER_AUTH_SECRET`, so the route only loads images found when a link was planned. Only public addresses are fetched, no `localhost` or private networks.
 - The home page shows „Heute: …“ for signed-in people, loaded in the browser from `/api/wochenplan/heute` with the day of the browser.
+- „Einkaufsliste“ sends the ingredients of the rest of a week to Bring! (`src/lib/server/shoppingList.ts`). Bring! has no API to send items, it loads a page with a schema.org recipe like our recipe pages. `/einkaufsliste?…` is that page: the shopping list of a plan and some days, without login but signed with `BETTER_AUTH_SECRET` and valid for 7 days. `/wochenplan/einkaufsliste` checks the membership, signs the address and redirects to the import of Bring!. Ingredients of recipes come from the database, those of links are read with title and image when a link is planned and stored with the entry. The list adds up the same ingredients and scales dishes counted in servings to the number of people of the plan.
 
 ## Cookbook as PDF
 

@@ -8,6 +8,7 @@ export const RESERVED_NAMES = new Set([
 	'anmelden',
 	'abmelden',
 	'api',
+	'einkaufsliste',
 	'einladung',
 	'einstellungen',
 	'hilfe',

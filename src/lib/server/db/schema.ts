@@ -15,6 +15,7 @@ import {
 	timestamp
 } from 'drizzle-orm/pg-core';
 import type { RecipeImage } from '../../../types';
+import type { LinkIngredients } from '../../mealPlan';
 import type { RecipeInput } from '../../recipeInput';
 
 const timestamps = {
@@ -222,6 +223,8 @@ export const mealPlans = pgTable('meal_plans', {
 	ownerId: text('owner_id')
 		.notNull()
 		.references(() => users.id, { onDelete: 'cascade' }),
+	/** for how many people the shopping list is, the same for all members */
+	servings: integer('servings').notNull().default(2),
 	createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow()
 });
 
@@ -261,6 +264,8 @@ export const mealPlanEntries = pgTable(
 		imageUrl: text('image_url'),
 		/** the note, the title of a link or the title of a recipe when it was planned */
 		title: text('title').notNull(),
+		/** of links: ingredients and yield of the page for the shopping list, null if not read yet */
+		ingredients: jsonb('ingredients').$type<LinkIngredients>(),
 		createdBy: text('created_by').references(() => users.id, { onDelete: 'set null' }),
 		createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 		/** removed entries can be restored for a day, then the daily job deletes them */

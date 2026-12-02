@@ -52,6 +52,7 @@
 		['Gelöschte Rezepte und Kochbücher', '30 Tage im Papierkorb'],
 		['Wochenplan', 'bis ihr ihn löscht, entfernte Einträge noch 1 Tag'],
 		['Vorschaubilder von Links im Wochenplan', 'höchstens 7 Tage im Zwischenspeicher von Vercel'],
+		['Link zur Einkaufsliste', 'gilt 7 Tage, wird nicht gespeichert'],
 		['Protokolle der Server bei Vercel', 'höchstens 1 Tag'],
 		['Zähler gegen Missbrauch', 'bis das Zeitfenster abläuft, höchstens 1 Tag'],
 		['Versandprotokoll der E-Mails', '90 Tage'],
@@ -151,6 +152,15 @@
 		Server die Seite einmal ab, um Titel und Vorschaubild zu finden. Das Vorschaubild holt ebenfalls
 		unser Server und verkleinert es, die fremde Seite sieht also nie dich. Gespeichert wird nur die
 		Adresse des Bildes, das Bild selbst liegt höchstens 7 Tage im Zwischenspeicher von Vercel.
+	</p>
+	<p>
+		Für die Einkaufsliste lesen wir beim Eintragen eines Links auch die Zutaten der Seite und
+		speichern sie beim Eintrag. Schickst du die Einkaufsliste an Bring!, öffnen wir die App von
+		Bring! Labs AG (Schweiz) mit einem Link auf deine Liste. Die Server von Bring! rufen ihn ab und
+		sehen die Gerichte, Zutaten, Mengen und die Anzahl Personen der gewählten Tage, aber keine Namen
+		und keine E-Mail-Adressen. Der Link ist nicht zu erraten, gilt 7 Tage und wird nirgends
+		gespeichert. Was Bring! damit macht, regelt die Datenschutzerklärung von Bring!. Für die Schweiz
+		hat die EU-Kommission ein angemessenes Datenschutzniveau festgestellt.
 	</p>
 	<p class="basis">Rechtsgrundlage: Nutzungsvertrag, Art. 6 Abs. 1 lit. b DSGVO.</p>
 

@@ -17,6 +17,7 @@ import { previewImagePath } from './linkPreview';
 import { slugerize } from '../slugerize';
 import {
 	domainOf,
+	type LinkIngredients,
 	type PlanEntry,
 	type PlanEntryKind,
 	type PlanMember,
@@ -100,7 +101,7 @@ export const ensurePlan = async (db: Database, userId: string) =>
 
 const authors = alias(users, 'plan_recipe_authors');
 
-const recipeAvailable = sql<boolean>`(${recipes.id} is not null
+export const recipeAvailable = sql<boolean>`(${recipes.id} is not null
 	and ${recipes.deletedAt} is null and ${recipes.hiddenAt} is null
 	and ${cookbooks.deletedAt} is null and ${cookbooks.hiddenAt} is null)`;
 
@@ -250,6 +251,7 @@ export type NewEntry = {
 	recipeId?: string | null;
 	url?: string | null;
 	imageUrl?: string | null;
+	ingredients?: LinkIngredients | null;
 	createdBy: string;
 };
 
@@ -265,6 +267,7 @@ export const addEntry = async (db: Database, entry: NewEntry) => {
 		recipeId: entry.recipeId ?? null,
 		url: entry.url ?? null,
 		imageUrl: entry.imageUrl ?? null,
+		ingredients: entry.ingredients ?? null,
 		createdBy: entry.createdBy
 	});
 	return id;

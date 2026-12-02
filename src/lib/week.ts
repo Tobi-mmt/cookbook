@@ -100,3 +100,7 @@ export const formatDay = (day: string) => `${formatWeekday(day).slice(0, 2)} ${d
 /** „KW 49 · 30. Nov – 6. Dez“ */
 export const formatWeek = (start: string) =>
 	`KW ${weekOf(start).week} · ${dayAndMonth(start)} – ${dayAndMonth(addDays(start, 6))}`;
+
+/** e.g. "Mi 2. – So 6. Dez" */
+export const formatDayRange = (from: string, to: string) =>
+	from === to ? formatDay(from) : `${formatShortDay(from)} – ${formatDay(to)}`;

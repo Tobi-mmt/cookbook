@@ -55,6 +55,7 @@ Leitlinie wie in der Hauptspec: so wenige Begriffe, Einstellungen und Schritte w
 | `…?plan={id}`            | ein bestimmter Plan, nur wenn man in mehreren Mitglied ist  | ✓     |
 | `/einladung/{token}`     | Einladung annehmen, wie beim Kochbuch                       | ✓     |
 | `/api/wochenplan/bild?…` | Vorschaubild eines Links, siehe Abschnitt 8                 | –     |
+| `/einkaufsliste?…`       | Einkaufsliste einer Woche für Bring!, siehe Abschnitt 9     | –     |
 
 - Gäste sehen unter `/wochenplan` einen kurzen Text, was der Wochenplan ist, und „Anmelden“.
 - Alle Seiten werden dynamisch gerendert, nie gecacht, und tragen `noindex`. Der Tracker zählt sie nicht.
@@ -171,12 +172,12 @@ Im Menü der Top-Bar steht unter „Meine Rezepte“ der Eintrag „Wochenplan�
 
 ## 7. Datenmodell
 
-| Tabelle                 | Felder                                                                                                                                                                                                                             |
-| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `meal_plans`            | `id`, `owner_id`, `created_at`                                                                                                                                                                                                     |
-| `meal_plan_members`     | `plan_id`, `user_id`, `role` (`owner` oder `editor`), `joined_at`                                                                                                                                                                  |
-| `meal_plan_entries`     | `id`, `plan_id`, `day` (Datum ohne Uhrzeit), `position`, `kind` (`recipe`, `link`, `note`), `recipe_id` (bei Löschen des Rezepts `null`), `url`, `image_url`, `title`, `created_by`, `created_at`, `deleted_at` (für „Rückgängig“) |
-| `meal_plan_invitations` | wie `invitations`, aber mit `plan_id` statt `cookbook_id`                                                                                                                                                                          |
+| Tabelle                 | Felder                                                                                                                                                                                                                                                                                         |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `meal_plans`            | `id`, `owner_id`, `servings` (Personen für die Einkaufsliste), `created_at`                                                                                                                                                                                                                    |
+| `meal_plan_members`     | `plan_id`, `user_id`, `role` (`owner` oder `editor`), `joined_at`                                                                                                                                                                                                                              |
+| `meal_plan_entries`     | `id`, `plan_id`, `day` (Datum ohne Uhrzeit), `position`, `kind` (`recipe`, `link`, `note`), `recipe_id` (bei Löschen des Rezepts `null`), `url`, `image_url`, `title`, `created_by`, `created_at`, `deleted_at` (für „Rückgängig“), `ingredients` (bei Links: Zutaten und Portionen der Seite) |
+| `meal_plan_invitations` | wie `invitations`, aber mit `plan_id` statt `cookbook_id`                                                                                                                                                                                                                                      |
 
 - `title` ist bei Rezepten der Titel beim Eintragen. Angezeigt wird der aktuelle Titel des Rezepts, `title` ist nur der Ersatz, wenn es das Rezept nicht mehr gibt.
 - Entfernte Einträge bekommen `deleted_at` und lassen sich so mit „Rückgängig“ zurückholen. Der nächtliche Job löscht sie nach einem Tag endgültig.
@@ -195,31 +196,74 @@ Im Menü der Top-Bar steht unter „Meine Rezepte“ der Eintrag „Wochenplan�
 - **Warum nicht direkt aus dem Browser:** Die Content-Security-Policy erlaubt nur Bilder von uns und aus Vercel Blob, die Datenschutzerklärung verspricht, dass alle Bilder von unserem Server kommen, und viele Seiten sperren eingebettete Bilder. Über den Server sieht die fremde Seite nur uns, nie die Mitglieder des Plans.
 - **Urheberrecht:** Ein kleines Vorschaubild, das nur die Mitglieder eines privaten Plans sehen, ist keine öffentliche Wiedergabe. Es wird nicht dauerhaft gespeichert.
 
-## 9. Edge Cases
+## 9. Einkaufsliste mit Bring!
 
-| Fall                                                    | Verhalten                                                                                                                                             |
-| ------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Rezept umbenannt                                        | Der aktuelle Titel erscheint.                                                                                                                         |
-| Rezept gelöscht, ausgeblendet oder im Papierkorb        | Der gemerkte Titel erscheint grau mit „nicht mehr verfügbar“, ohne Link. Wird es wiederhergestellt, ist es wieder normal da.                          |
-| Rezept verschoben                                       | Der Eintrag verweist weiter darauf, die ID bleibt.                                                                                                    |
-| Mitglied verlässt den Plan oder wird entfernt           | Die Einträge der Person bleiben.                                                                                                                      |
-| Konto gelöscht                                          | Pläne, in denen die Person allein ist, werden gelöscht. Sonst geht die Besitzerrolle an das am längsten beteiligte Mitglied.                          |
-| Zwei Personen planen gleichzeitig                       | Kein Konflikt, jeder Eintrag wird einzeln gespeichert. Kommt der Tab wieder in den Vordergrund, lädt der Plan neu.                                    |
-| Einladungslink weitergeleitet                           | Er funktioniert wie beim Kochbuch. Der Dialog sagt deshalb deutlich, dass jeder mit dem Link den Plan sieht.                                          |
-| Einladung abgelaufen, widerrufen oder Plan gelöscht     | „Diese Einladung ist abgelaufen oder wurde widerrufen. Bitte um einen neuen Link.“                                                                    |
-| Schon Mitglied und Einladung geöffnet                   | Man landet direkt im Plan.                                                                                                                            |
-| Seite des Links lädt nicht                              | Titel ist die Domain, kein Bild. Den Titel kann man ändern.                                                                                           |
-| Link auf eine interne Adresse (`localhost`, private IP) | Wird nicht abgerufen, der Eintrag bekommt nur die Domain als Titel.                                                                                   |
-| Zeitzone                                                | Gespeichert wird ein reines Datum. „Heute“ und die aktuelle Woche rechnet der Server in Europe/Berlin, der Browser markiert den eigenen heutigen Tag. |
-| Missbrauch                                              | Höchstens 300 neue Einträge und 60 abgerufene Links pro Person und Stunde. Texte höchstens 200 Zeichen.                                               |
+**Entschieden:** Aus den Gerichten einer Woche entsteht eine Einkaufsliste, die man mit einem Klick an Bring! schickt. Bring! hat keine Schnittstelle, um Artikel direkt zu schicken. Es lädt eine Adresse und liest dort ein Rezept nach schema.org, wie bei unserem Bring!-Knopf am Rezept. Die Einkaufsliste ist deshalb eine Seite, die für Bring! wie ein Rezept aussieht: „Einkaufsliste KW 49“ mit allen Zutaten der Woche.
 
-## 10. Datenschutz und Recht
+```
+ Einkaufsliste                               ×
+ Mi 2. – So 6. Dez
 
-- **Datenschutzerklärung:** neuer Abschnitt „Wochenplan“: Einträge sind privat und nur für die Mitglieder sichtbar. Links und ihre Vorschaubilder ruft unser Server ab, nicht der Browser. Die Bilder werden nur kurz zwischengespeichert.
+ Für  [−] 2 [+]  Personen
+
+ [✓] Linsencurry                  12 Zutaten
+ [✓] Pasta alla Norma              9 Zutaten
+ [ ] Bärlauchsuppe                 7 Zutaten
+     Reste                      keine Zutaten
+     Pizza bei Luigi            keine Zutaten
+
+ [An Bring! senden]     Liste ansehen
+```
+
+- **Knopf:** „Einkaufsliste“ im Kopf des Wochenplans, sobald die Woche ab heute etwas enthält. In vergangenen Wochen fehlt er.
+- **Zeitraum:** in der aktuellen Woche von heute bis Sonntag, in künftigen Wochen Montag bis Sonntag.
+- **Personen:** eine Zahl pro Plan, Standard 2, für alle Mitglieder gleich. Sie wird beim Ändern gespeichert.
+- **Gerichte:** alle Einträge im Zeitraum mit Häkchen, um etwas abzuwählen, das man schon im Haus hat. Einträge ohne Zutaten (Notizen, Links ohne Rezeptdaten, nicht mehr verfügbare Rezepte) stehen grau darunter.
+- **An Bring! senden:** öffnet Bring!s Import, dort kann man einzelne Artikel noch abwählen. **Liste ansehen:** dieselbe Liste als Seite, für alle ohne Bring!.
+
+**Zutaten:**
+
+- **Rezepte** liefern ihre Zutaten aus der Datenbank, Zwischenüberschriften fallen weg.
+- **Links:** Beim Eintragen lesen wir neben Titel und Bild auch Zutaten und Portionen aus den Rezeptdaten der Seite und speichern sie als Text am Eintrag. Bring! soll beim Abruf nicht auf fremde Seiten warten. Links, die vor dieser Funktion eingetragen wurden, werden beim ersten Öffnen der Einkaufsliste einmal nachgeladen.
+- **Umrechnen:** Rezepte in Portionen oder Personen werden auf die Personenzahl umgerechnet. Kuchen, Bleche, Brote und Links ohne lesbare Portionen kommen in der Originalmenge.
+- **Zusammenzählen:** Gleiche Zutaten werden addiert, wenn Name und Einheit gleich sind (Groß- und Kleinschreibung egal). g und kg sowie ml und l werden ineinander umgerechnet. Zutaten ohne Menge („Salz“) stehen einmal drin und fallen weg, wenn es dieselbe Zutat mit Menge gibt. Einzahl und Mehrzahl zählen als dieselbe Zutat („Zwiebel“, „Zwiebeln“), kurze Wörter wie „Ei“ und „Eis“ nicht. Sonst verschieden geschriebene Zutaten („Zwiebel“, „rote Zwiebel“) bleiben getrennt.
+
+**Die Seite für Bring!:**
+
+- Adresse `/einkaufsliste?plan=…&von=…&bis=…&personen=…&ohne=…&gueltig=…&s=…`, signiert mit einem HMAC des App-Secrets. Die Parameter bestimmen den Inhalt, gespeichert wird nichts. Der Link gilt 7 Tage.
+- Ohne Login abrufbar, weil Bring!s Server sie lädt. Nicht gecacht, `noindex`, nicht getrackt, nirgends verlinkt. Sie enthält Titel der Gerichte, Zutaten und Mengen, aber keine Namen von Mitgliedern.
+- Ausgezeichnet als schema.org-Rezept wie unsere Rezeptseiten: Name „Einkaufsliste KW 49“, das Bild des ersten Gerichts, `recipeYield` mit der Personenzahl und eine `recipeIngredient` pro Zeile.
+- „An Bring! senden“ führt über `/wochenplan/einkaufsliste?…`. Die Route prüft die Mitgliedschaft, signiert und leitet zu Bring!s Import weiter. Der Link entsteht also erst beim Klick und zeigt den aktuellen Stand.
+- Abgelaufen oder falsch signiert: „Dieser Link zur Einkaufsliste ist abgelaufen.“
+
+## 10. Edge Cases
+
+| Fall                                                        | Verhalten                                                                                                                                             |
+| ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Rezept umbenannt                                            | Der aktuelle Titel erscheint.                                                                                                                         |
+| Rezept gelöscht, ausgeblendet oder im Papierkorb            | Der gemerkte Titel erscheint grau mit „nicht mehr verfügbar“, ohne Link. Wird es wiederhergestellt, ist es wieder normal da.                          |
+| Rezept verschoben                                           | Der Eintrag verweist weiter darauf, die ID bleibt.                                                                                                    |
+| Mitglied verlässt den Plan oder wird entfernt               | Die Einträge der Person bleiben.                                                                                                                      |
+| Konto gelöscht                                              | Pläne, in denen die Person allein ist, werden gelöscht. Sonst geht die Besitzerrolle an das am längsten beteiligte Mitglied.                          |
+| Zwei Personen planen gleichzeitig                           | Kein Konflikt, jeder Eintrag wird einzeln gespeichert. Kommt der Tab wieder in den Vordergrund, lädt der Plan neu.                                    |
+| Einladungslink weitergeleitet                               | Er funktioniert wie beim Kochbuch. Der Dialog sagt deshalb deutlich, dass jeder mit dem Link den Plan sieht.                                          |
+| Einladung abgelaufen, widerrufen oder Plan gelöscht         | „Diese Einladung ist abgelaufen oder wurde widerrufen. Bitte um einen neuen Link.“                                                                    |
+| Schon Mitglied und Einladung geöffnet                       | Man landet direkt im Plan.                                                                                                                            |
+| Seite des Links lädt nicht                                  | Titel ist die Domain, kein Bild. Den Titel kann man ändern.                                                                                           |
+| Link auf eine interne Adresse (`localhost`, private IP)     | Wird nicht abgerufen, der Eintrag bekommt nur die Domain als Titel.                                                                                   |
+| Zeitzone                                                    | Gespeichert wird ein reines Datum. „Heute“ und die aktuelle Woche rechnet der Server in Europe/Berlin, der Browser markiert den eigenen heutigen Tag. |
+| Link zur Einkaufsliste weitergegeben                        | Wer ihn hat, sieht 7 Tage lang Gerichte und Zutaten des Zeitraums, mehr nicht.                                                                        |
+| Plan ändert sich nach dem Senden                            | Bring! hat die Artikel schon. Ein neuer Klick auf „An Bring! senden“ schickt den neuen Stand.                                                         |
+| Gleiche Zutat in Einheiten, die sich nicht umrechnen lassen | Zwei Zeilen, z. B. „1 Bund Petersilie“ und „2 EL Petersilie“.                                                                                         |
+| Missbrauch                                                  | Höchstens 300 neue Einträge und 60 abgerufene Links pro Person und Stunde. Texte höchstens 200 Zeichen.                                               |
+
+## 11. Datenschutz und Recht
+
+- **Datenschutzerklärung:** neuer Abschnitt „Wochenplan“: Einträge sind privat und nur für die Mitglieder sichtbar. Links und ihre Vorschaubilder ruft unser Server ab, nicht der Browser. Die Bilder werden nur kurz zwischengespeichert. Wer die Einkaufsliste an Bring! schickt, gibt Bring! die Gerichte und Zutaten des Zeitraums, aber keine Namen.
 - **Nutzungsbedingungen:** Einträge im Wochenplan sind nicht öffentlich und stehen nicht unter CC BY-SA.
 - **Datenexport** unter „Konto“ enthält die Pläne mit allen Einträgen.
 - **Konto löschen:** siehe Edge Cases.
 
-## 11. Bewusst nicht enthalten
+## 12. Bewusst nicht enthalten
 
-Einkaufsliste aus dem Plan, Portionen pro Eintrag, „Letzte Woche wiederholen“, wiederkehrende Einträge, Drag & Drop, Erinnerungen, Mahlzeiten-Slots, ein Bereich „ohne Tag“, Live-Synchronisation und ein Nur-Lesen-Link. Das Datenmodell lässt eine Einkaufsliste später zu, weil Rezept-Einträge auf echte Rezepte mit Zutaten zeigen.
+Portionen pro Eintrag, eine eigene Bring!-Liste pro Woche (nur über die inoffizielle Schnittstelle mit dem Bring!-Passwort), „Letzte Woche wiederholen“, wiederkehrende Einträge, Drag & Drop, Erinnerungen, Mahlzeiten-Slots, ein Bereich „ohne Tag“, Live-Synchronisation und ein Nur-Lesen-Link.

@@ -3,6 +3,7 @@ import {
 	addDays,
 	formatDay,
 	formatShortDay,
+	formatDayRange,
 	formatWeek,
 	formatWeekParam,
 	isDay,
@@ -50,5 +51,7 @@ describe('week', () => {
 		expect(formatDay('2026-12-02')).toBe('Mi 2. Dez');
 		expect(formatShortDay('2026-03-08')).toBe('So 8.');
 		expect(formatWeek('2026-11-30')).toBe('KW 49 · 30. Nov – 6. Dez');
+		expect(formatDayRange('2026-12-02', '2026-12-06')).toBe('Mi 2. – So 6. Dez');
+		expect(formatDayRange('2026-12-06', '2026-12-06')).toBe('So 6. Dez');
 	});
 });

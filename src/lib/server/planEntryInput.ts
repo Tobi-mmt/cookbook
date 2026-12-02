@@ -1,10 +1,16 @@
-import { MAX_TITLE_LENGTH, parseLink, recipeIdOfLink, type PlanEntryKind } from '../mealPlan';
+import {
+	MAX_TITLE_LENGTH,
+	domainOf,
+	parseLink,
+	recipeIdOfLink,
+	type LinkIngredients,
+	type PlanEntryKind
+} from '../mealPlan';
 import { cleanSourceUrl } from '../sourceUrl';
 import type { Database } from './db/client';
 import { fetchLinkPreview } from './linkPreview';
 import { findVisibleRecipe } from './mealPlans';
 import { hitRateLimit } from './rateLimit';
-import { domainOf } from '../mealPlan';
 
 export type EntryContent = {
 	kind: PlanEntryKind;
@@ -12,6 +18,7 @@ export type EntryContent = {
 	recipeId?: string;
 	url?: string;
 	imageUrl?: string | null;
+	ingredients?: LinkIngredients | null;
 };
 
 /**
@@ -48,6 +55,6 @@ export const resolveEntryContent = async (
 	// beyond the limit links are still planned, only without looking at the page
 	const preview = (await hitRateLimit(db, `plan-link:${userId}`, 60, 60 * 60))
 		? await fetchLinkPreview(url)
-		: { title: domainOf(url), imageUrl: null };
-	return { kind: 'link', url, title: preview.title, imageUrl: preview.imageUrl };
+		: { title: domainOf(url), imageUrl: null, ingredients: null };
+	return { kind: 'link', url, ...preview };
 };

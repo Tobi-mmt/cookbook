@@ -6,6 +6,7 @@
 	import Users from '@lucide/svelte/icons/users';
 	import Utensils from '@lucide/svelte/icons/utensils';
 	import { page } from '$app/state';
+	import BringButton from '#components/BringButton.svelte';
 
 	import { nutritionIcons } from '#lib/nutritionIcon.js';
 	import { isServing, portionLabel, portionUnitFor } from '#lib/portionUnit.js';
@@ -208,11 +209,7 @@
 						{/each}
 					</ul>
 
-					<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- external link -->
-					<a class="bring-button" href={bringUrl} target="_blank" rel="noreferrer">
-						<img src="/bring.svg" alt="" width="20" height="27" />
-						<span>Auf die Einkaufsliste</span>
-					</a>
+					<BringButton href={bringUrl} />
 				</aside>
 			</div>
 
@@ -528,23 +525,6 @@
 	}
 	.ingredient-section:first-child {
 		margin-top: 0;
-	}
-	.bring-button {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		gap: 0.75rem;
-		min-height: 44px;
-		padding: 0.5rem 1rem;
-		font-size: 0.9rem;
-		color: #fff;
-		text-decoration: none;
-		background: var(--color-dark);
-		border-radius: var(--radius-md);
-		transition: opacity 0.2s ease-in-out;
-	}
-	.bring-button:hover {
-		opacity: 0.85;
 	}
 
 	.image-caption {
