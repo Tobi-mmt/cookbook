@@ -3,6 +3,7 @@
 	import ChevronRight from '@lucide/svelte/icons/chevron-right';
 	import Ellipsis from '@lucide/svelte/icons/ellipsis';
 	import Plus from '@lucide/svelte/icons/plus';
+	import ShoppingCart from '@lucide/svelte/icons/shopping-cart';
 	import UserPlus from '@lucide/svelte/icons/user-plus';
 	import { onMount } from 'svelte';
 	import { invalidateAll } from '$app/navigation';
@@ -11,6 +12,7 @@
 	import PlanEntryDialog from '#components/plan/PlanEntryDialog.svelte';
 	import PlanEntryInput from '#components/plan/PlanEntryInput.svelte';
 	import PlanShareDialog from '#components/plan/PlanShareDialog.svelte';
+	import PlanShoppingDialog from '#components/plan/PlanShoppingDialog.svelte';
 	import PlanThumb from '#components/plan/PlanThumb.svelte';
 	import { me } from '#lib/me.svelte.js';
 	import { parseLink, type PlanEntry, type PlanSummary } from '#lib/mealPlan.js';
@@ -57,12 +59,25 @@
 	let adding = $state<string | null>(null);
 	let editing = $state<PlanEntry | null>(null);
 	let sharing = $state(false);
+	let shopping = $state(false);
 	let busy = $state(false);
 	let toast = $state<{ message: string; undo?: () => void } | null>(null);
 	let toastTimer: ReturnType<typeof setTimeout> | undefined;
 	let counter = 0;
 
 	const planId = $derived(data.signedIn ? (data.plan?.id ?? null) : null);
+
+	/** the days of the shopping list: from today on in this week, all days of later weeks */
+	const shoppingRange = $derived.by(() => {
+		if (!data.signedIn || !planId) return null;
+		const days = weekDays(data.week.start);
+		const from = days[0] > today ? days[0] : today;
+		const to = days[6];
+		const planned = entries.some(
+			({ id, day }) => day >= from && day <= to && !id.startsWith('neu-')
+		);
+		return from <= to && planned ? { from, to } : null;
+	});
 
 	const notify = (message: string, undo?: () => void) => {
 		toast = { message, undo };
@@ -75,7 +90,7 @@
 		today = localToday();
 		// what others planned meanwhile appears when the tab comes back
 		const refresh = () => {
-			if (document.visibilityState === 'visible' && !adding && !editing && !sharing) {
+			if (document.visibilityState === 'visible' && !adding && !editing && !sharing && !shopping) {
 				invalidateAll();
 			}
 		};
@@ -216,9 +231,22 @@
 				{/if}
 			</div>
 			{#if data.plan}
-				<button type="button" class="btn" onclick={() => (sharing = true)}>
-					<UserPlus size="1em" aria-hidden="true" /> Teilen
-				</button>
+				<div class="head-actions">
+					{#if shoppingRange}
+						<button
+							type="button"
+							class="btn"
+							title="Einkaufsliste"
+							onclick={() => (shopping = true)}
+						>
+							<ShoppingCart size="1em" aria-hidden="true" />
+							<span class="label">Einkaufsliste</span>
+						</button>
+					{/if}
+					<button type="button" class="btn" title="Teilen" onclick={() => (sharing = true)}>
+						<UserPlus size="1em" aria-hidden="true" /> <span class="label">Teilen</span>
+					</button>
+				</div>
 			{/if}
 		</header>
 
@@ -343,6 +371,15 @@
 			{form}
 		/>
 	{/if}
+
+	{#if shopping && planId && shoppingRange}
+		<PlanShoppingDialog
+			{planId}
+			from={shoppingRange.from}
+			to={shoppingRange.to}
+			onclose={() => (shopping = false)}
+		/>
+	{/if}
 {/snippet}
 
 {#if toast}
@@ -366,6 +403,25 @@
 	}
 	.head h1 {
 		margin-bottom: 0.25rem;
+	}
+	.head-actions {
+		display: flex;
+		gap: 0.5rem;
+	}
+	/* on phones only the icons, the title of the button names them */
+	@media (max-width: 30rem) {
+		.head-actions .label {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+			white-space: nowrap;
+		}
+		.head-actions .btn {
+			min-width: 2.75rem;
+			padding-inline: 0.75rem;
+		}
 	}
 	.with {
 		margin: 0;

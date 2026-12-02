@@ -2,7 +2,7 @@ import { createHmac, timingSafeEqual } from 'node:crypto';
 import { isIP } from 'node:net';
 import { parse } from 'node-html-parser';
 import sharp from 'sharp';
-import { MAX_TITLE_LENGTH, domainOf } from '../mealPlan';
+import { MAX_TITLE_LENGTH, domainOf, type LinkIngredients } from '../mealPlan';
 import { extractRecipe } from './recipeImport/extract';
 import { fetchImage, fetchPage } from './recipeImport/fetchResource';
 import { appSecret } from './secret';
@@ -54,8 +54,10 @@ const meta = (root: ReturnType<typeof parse>, ...names: string[]) => {
 const clean = (text: string | undefined) =>
 	text?.replace(/\s+/g, ' ').trim().slice(0, MAX_TITLE_LENGTH) || undefined;
 
-/** Title and image of a page, from its recipe data, Open Graph or `<title>` */
-export const readLinkPreview = (html: string, url: string) => {
+const MAX_INGREDIENTS = 100;
+
+/** Title and image of a page, from its recipe data, Open Graph or `<title>`, and its ingredients */
+export const readLinkPreview = (html: string, url: string): LinkPreview => {
 	const root = parse(html);
 	const recipe = extractRecipe(html);
 	const title = clean(
@@ -72,17 +74,33 @@ export const readLinkPreview = (html: string, url: string) => {
 	}
 	return {
 		title: title ?? domainOf(url),
-		imageUrl: imageUrl && isFetchableUrl(imageUrl) ? imageUrl : null
+		imageUrl: imageUrl && isFetchableUrl(imageUrl) ? imageUrl : null,
+		ingredients: {
+			yield: clean(recipe?.yield) ?? null,
+			items: (recipe?.ingredients ?? [])
+				.map((line) => clean(line))
+				.filter((line): line is string => Boolean(line))
+				.slice(0, MAX_INGREDIENTS)
+		}
 	};
 };
 
+export type LinkPreview = {
+	title: string;
+	imageUrl: string | null;
+	/** null when the page could not be loaded, so that the shopping list tries again */
+	ingredients: LinkIngredients | null;
+};
+
 /** Loads the page of a link, if it cannot be loaded the title is its domain */
-export const fetchLinkPreview = async (url: string) => {
-	if (!isFetchableUrl(url)) return { title: domainOf(url), imageUrl: null };
+export const fetchLinkPreview = async (url: string): Promise<LinkPreview> => {
+	if (!isFetchableUrl(url)) {
+		return { title: domainOf(url), imageUrl: null, ingredients: { yield: null, items: [] } };
+	}
 	try {
 		return readLinkPreview(await fetchPage(url), url);
 	} catch {
-		return { title: domainOf(url), imageUrl: null };
+		return { title: domainOf(url), imageUrl: null, ingredients: null };
 	}
 };
 

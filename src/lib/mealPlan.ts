@@ -38,6 +38,26 @@ export type PlanSummary = {
 
 export const MAX_TITLE_LENGTH = 200;
 
+/** What the recipe data of a linked page says, kept for the shopping list */
+export type LinkIngredients = {
+	/** e.g. "4 Portionen", null when the page does not say */
+	yield: string | null;
+	/** one line per ingredient as on the page, empty when the page has no recipe data */
+	items: string[];
+};
+
+/** A dish in the dialog of the shopping list */
+export type ShoppingDish = {
+	id: string;
+	day: string;
+	title: string;
+	/** how many ingredients it adds, 0 for notes and links without recipe data */
+	ingredientCount: number;
+};
+
+export const MIN_SERVINGS = 1;
+export const MAX_SERVINGS = 20;
+
 /** The domain of a link without `www.` */
 export const domainOf = (url: string) => {
 	try {

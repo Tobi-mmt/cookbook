@@ -155,6 +155,13 @@
 			"when": 1796240495746,
 			"tag": "0021_meal_plans",
 			"breakpoints": true
+		},
+		{
+			"idx": 22,
+			"version": "7",
+			"when": 1796247245309,
+			"tag": "0022_meal_plan_shopping",
+			"breakpoints": true
 		}
 	]
 }
