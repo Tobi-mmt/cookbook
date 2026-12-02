@@ -1,6 +1,7 @@
 import { error, redirect, type RequestEvent } from '@sveltejs/kit';
 import { getDb } from '../context';
 import { getEditorRole } from '../cookbooks';
+import { getPlanRole } from '../mealPlans';
 import { audit } from '../moderation/audit';
 
 const signInUrl = (event: RequestEvent, path: string) =>
@@ -54,4 +55,18 @@ export const requireAdmin = async (event: RequestEvent) => {
 	const user = await requireUser(event);
 	if (user.role !== 'admin') error(403, 'Nur für Admins');
 	return user;
+};
+
+/** Week planners are private: only their members see and change them, admins too, see the spec */
+export const requirePlanMember = async (event: RequestEvent, planId: string) => {
+	const user = await requireUser(event);
+	const role = await getPlanRole(getDb(), planId, user.id);
+	if (!role) error(404, 'Diesen Wochenplan gibt es nicht');
+	return { ...user, planRole: role };
+};
+
+export const requirePlanOwner = async (event: RequestEvent, planId: string) => {
+	const member = await requirePlanMember(event, planId);
+	if (member.planRole !== 'owner') error(403, 'Das darf nur der Besitzer des Wochenplans.');
+	return member;
 };

@@ -1,8 +1,11 @@
 import type { EditableCookbook } from '#lib/server/cookbooks.js';
+import type { PlanSummary } from '#lib/mealPlan.js';
 
 export type Me = {
 	user: { username: string; name: string; role: string; deletionAt: string | null } | null;
 	cookbooks: EditableCookbook[];
+	/** the week planners, empty until the first entry */
+	plans: PlanSummary[];
 	needsOnboarding: boolean;
 };
 

@@ -50,6 +50,8 @@
 		['Konto', 'bis du es löschst, die Löschung wird nach 7 Tagen ausgeführt'],
 		['Alter Benutzername', '6 Monate für dich reserviert'],
 		['Gelöschte Rezepte und Kochbücher', '30 Tage im Papierkorb'],
+		['Wochenplan', 'bis ihr ihn löscht, entfernte Einträge noch 1 Tag'],
+		['Vorschaubilder von Links im Wochenplan', 'höchstens 7 Tage im Zwischenspeicher von Vercel'],
 		['Protokolle der Server bei Vercel', 'höchstens 1 Tag'],
 		['Zähler gegen Missbrauch', 'bis das Zeitfenster abläuft, höchstens 1 Tag'],
 		['Versandprotokoll der E-Mails', '90 Tage'],
@@ -70,7 +72,7 @@
 	<ul>
 		<li>Keine Werbung, kein Tracking durch andere, keine Cookies ohne Konto.</li>
 		<li>Wir speichern nur, was für {SITE_NAME} nötig ist, und verkaufen keine Daten.</li>
-		<li>Rezepte, Kochbücher und Profile sind öffentlich.</li>
+		<li>Rezepte, Kochbücher und Profile sind öffentlich, der Wochenplan ist privat.</li>
 		<li>Alle Dienstleister stehen unten mit Zweck, Daten und Ort.</li>
 	</ul>
 
@@ -139,6 +141,16 @@
 		Namen als Urheber. Frühere Versionen eines Rezepts bleiben gespeichert, solange es das Rezept
 		gibt. Gelöschtes liegt 30 Tage im Papierkorb. Importierst du ein Rezept aus einem Link, ruft
 		unser Server die Seite ab, die fremde Seite sieht also nicht dich.
+	</p>
+	<p class="basis">Rechtsgrundlage: Nutzungsvertrag, Art. 6 Abs. 1 lit. b DSGVO.</p>
+
+	<h2>Wochenplan</h2>
+	<p>
+		Der Wochenplan ist privat: Nur du und die Menschen, die du einlädst, sehen ihn. Wir speichern
+		die Einträge, wer sie angelegt hat und wer Mitglied ist. Trägst du einen Link ein, ruft unser
+		Server die Seite einmal ab, um Titel und Vorschaubild zu finden. Das Vorschaubild holt ebenfalls
+		unser Server und verkleinert es, die fremde Seite sieht also nie dich. Gespeichert wird nur die
+		Adresse des Bildes, das Bild selbst liegt höchstens 7 Tage im Zwischenspeicher von Vercel.
 	</p>
 	<p class="basis">Rechtsgrundlage: Nutzungsvertrag, Art. 6 Abs. 1 lit. b DSGVO.</p>
 

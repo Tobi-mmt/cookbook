@@ -27,8 +27,9 @@
 
 	<h2>Alles ist öffentlich</h2>
 	<p>
-		Alle Rezepte, Kochbücher und Profile sind für alle sichtbar, auch ohne Konto. Es gibt keine
-		privaten Inhalte. Stell nichts ein, was nicht öffentlich sein soll.
+		Alle Rezepte, Kochbücher und Profile sind für alle sichtbar, auch ohne Konto. Stell nichts ein,
+		was nicht öffentlich sein soll. Einzige Ausnahme ist der Wochenplan: Ihn sehen nur seine
+		Mitglieder, seine Einträge stehen deshalb auch nicht unter der Lizenz unten.
 	</p>
 
 	<h2>Lizenz deiner Inhalte</h2>

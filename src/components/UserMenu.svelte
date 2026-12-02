@@ -56,6 +56,11 @@
 				<li>
 					<a href={profilePath(user.username)} onclick={() => (open = false)}>Meine Rezepte</a>
 				</li>
+				<li>
+					<a href={resolve('/wochenplan/[[woche=week]]', {})} onclick={() => (open = false)}
+						>Wochenplan</a
+					>
+				</li>
 				<li class="group" aria-hidden="true">Kochbücher</li>
 				{#each me.current?.cookbooks ?? [] as cookbook (cookbook.id)}
 					<li>

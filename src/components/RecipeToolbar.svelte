@@ -15,6 +15,7 @@
 	import CookbookPicker, { type CookbookTarget } from '#components/CookbookPicker.svelte';
 	import Dialog from '#components/Dialog.svelte';
 	import ShareCookbookDialog from '#components/ShareCookbookDialog.svelte';
+	import PlanRecipeButton from '#components/plan/PlanRecipeButton.svelte';
 
 	let { recipe }: { recipe: Recipe } = $props();
 
@@ -207,6 +208,9 @@
 			<a class="btn" href="{resolve('/anmelden')}?weiter={encodeURIComponent(page.url.pathname)}">
 				<BookPlus size="1em" aria-hidden="true" /> In mein Kochbuch
 			</a>
+		{/if}
+		{#if user}
+			<PlanRecipeButton {recipe} />
 		{/if}
 		{#if canEdit}
 			<a class="btn" href={editPath}><Pencil size="1em" aria-hidden="true" /> Bearbeiten</a>

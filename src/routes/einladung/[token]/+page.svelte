@@ -10,7 +10,7 @@
 		data: {
 			usable: boolean;
 			signedIn: boolean;
-			cookbook: { name: string; ownerUsername: string };
+			target: { kind: 'cookbook' | 'plan'; name: string; ownerUsername: string };
 		};
 	} = $props();
 </script>
@@ -28,10 +28,18 @@
 		</p>
 	{:else}
 		<div class="stack">
-			<p>„{data.cookbook.name}“ von @{data.cookbook.ownerUsername} beitreten?</p>
-			<p class="hint">
-				Danach kannst du alle Rezepte in diesem Kochbuch bearbeiten und neue hinzufügen.
-			</p>
+			{#if data.target.kind === 'plan'}
+				<p>Wochenplan von @{data.target.ownerUsername} beitreten?</p>
+				<p class="hint">
+					Danach plant ihr gemeinsam, was es in der Woche zu essen gibt. Der Wochenplan ist nur für
+					seine Mitglieder sichtbar.
+				</p>
+			{:else}
+				<p>„{data.target.name}“ von @{data.target.ownerUsername} beitreten?</p>
+				<p class="hint">
+					Danach kannst du alle Rezepte in diesem Kochbuch bearbeiten und neue hinzufügen.
+				</p>
+			{/if}
 			{#if data.signedIn}
 				<form method="POST" use:enhance>
 					<button type="submit" class="btn btn--primary btn--block">Beitreten</button>

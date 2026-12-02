@@ -216,6 +216,72 @@ export const invitations = pgTable('invitations', {
 	revokedAt: timestamp('revoked_at', { withTimezone: true })
 });
 
+/** The week planner, private to its members, see `docs/spec-wochenplan.md` */
+export const mealPlans = pgTable('meal_plans', {
+	id: text('id').primaryKey(),
+	ownerId: text('owner_id')
+		.notNull()
+		.references(() => users.id, { onDelete: 'cascade' }),
+	createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow()
+});
+
+export const mealPlanMembers = pgTable(
+	'meal_plan_members',
+	{
+		planId: text('plan_id')
+			.notNull()
+			.references(() => mealPlans.id, { onDelete: 'cascade' }),
+		userId: text('user_id')
+			.notNull()
+			.references(() => users.id, { onDelete: 'cascade' }),
+		role: cookbookRoleEnum('role').notNull(),
+		joinedAt: timestamp('joined_at', { withTimezone: true }).notNull().defaultNow()
+	},
+	(table) => [
+		primaryKey({ columns: [table.planId, table.userId] }),
+		index('meal_plan_members_user_id_idx').on(table.userId)
+	]
+);
+
+export const mealPlanEntryKindEnum = pgEnum('meal_plan_entry_kind', ['recipe', 'link', 'note']);
+
+export const mealPlanEntries = pgTable(
+	'meal_plan_entries',
+	{
+		id: text('id').primaryKey(),
+		planId: text('plan_id')
+			.notNull()
+			.references(() => mealPlans.id, { onDelete: 'cascade' }),
+		day: date('day').notNull(),
+		position: integer('position').notNull(),
+		kind: mealPlanEntryKindEnum('kind').notNull(),
+		recipeId: text('recipe_id').references(() => recipes.id, { onDelete: 'set null' }),
+		url: text('url'),
+		/** the address of the preview image of a link, the image itself is never stored */
+		imageUrl: text('image_url'),
+		/** the note, the title of a link or the title of a recipe when it was planned */
+		title: text('title').notNull(),
+		createdBy: text('created_by').references(() => users.id, { onDelete: 'set null' }),
+		createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+		/** removed entries can be restored for a day, then the daily job deletes them */
+		deletedAt: timestamp('deleted_at', { withTimezone: true })
+	},
+	(table) => [index('meal_plan_entries_plan_day_idx').on(table.planId, table.day)]
+);
+
+export const mealPlanInvitations = pgTable('meal_plan_invitations', {
+	id: text('id').primaryKey(),
+	planId: text('plan_id')
+		.notNull()
+		.references(() => mealPlans.id, { onDelete: 'cascade' }),
+	tokenHash: text('token_hash').notNull().unique(),
+	email: text('email'),
+	createdBy: text('created_by').references(() => users.id, { onDelete: 'set null' }),
+	createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+	expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+	revokedAt: timestamp('revoked_at', { withTimezone: true })
+});
+
 /**
  * Generated PDFs of a cookbook in Vercel Blob, reused while the cookbook does not change. No
  * foreign key: the nightly job deletes the files after 30 days, also of deleted cookbooks.

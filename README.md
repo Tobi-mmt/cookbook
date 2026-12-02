@@ -48,7 +48,8 @@ Change `src/lib/server/db/schema.ts`, then run `yarn db:generate` to create a mi
 | `/neu`                     | Create a recipe or import it from a link             |
 | `/anmelden`, `/willkommen` | Sign in or register, choose a username               |
 | `/konto`                   | Account, passkeys, export, deletion                  |
-| `/einladung/{token}`       | Join a cookbook                                      |
+| `/wochenplan`              | The private week planner, `…/2026-49` for a week     |
+| `/einladung/{token}`       | Join a cookbook or a week planner                    |
 | `/widerspruch/{case}`      | Appeal against a decision of the moderation          |
 | `/admin`                   | Moderation and administration, admins with passkey   |
 
@@ -59,6 +60,14 @@ Former usernames and cookbook slugs redirect, as do `/username` without `@` and 
 The public pages use Vercel ISR: they are rendered once and then served from the cache. They must never depend on the session (`src/routes/isr.test.ts` checks that), the browser loads everything personal from `/api/me`. After a change, the affected pages are revalidated: the recipe, its cookbook, the profiles of all editors and the home page (`src/lib/server/affectedPaths.ts`). The pages never expire on their own. If revalidation fails, they are updated by the next weekly cache warm-up.
 
 Every deployment starts with an empty cache. Therefore `/api/warm-cache` renders the home page, the profiles and the newest recipes after every production deployment (`.github/workflows/warm-cache.yml`) and once a week as Vercel cron (`vercel.json`). All other pages render on their first visit.
+
+## Week planner
+
+`/wochenplan` plans recipes, links and notes on the days of a week (spec: [`docs/spec-wochenplan.md`](docs/spec-wochenplan.md)). It is the only private part of the site: only the members of a plan see it, it is rendered per request, never cached, and not tracked. A plan is created with its first entry and shared by invitation like a cookbook.
+
+- Entries are saved one by one through `/api/wochenplan/eintraege`, so two people can plan at the same time. Removed entries keep `deleted_at` for „Rückgängig“, the nightly job deletes them after a day.
+- For a link the server reads title and image of the page (`src/lib/server/linkPreview.ts`) and stores only the address of the image. `/api/wochenplan/bild` fetches and shrinks it to a 160 px WebP, cached by the CDN for a week and never stored. The address is signed with `BETTER_AUTH_SECRET`, so the route only loads images found when a link was planned. Only public addresses are fetched, no `localhost` or private networks.
+- The home page shows „Heute: …“ for signed-in people, loaded in the browser from `/api/wochenplan/heute` with the day of the browser.
 
 ## Cookbook as PDF
 
@@ -74,7 +83,7 @@ Every deployment starts with an empty cache. Therefore `/api/warm-cache` renders
 
 ## Nightly job
 
-`/api/cron/daily` runs every night as Vercel cron (`src/lib/server/dailyJob.ts`). It sums up the page views per recipe and day (used for "Beliebt" on the home page and the statistics of a cookbook), deletes raw page views after 30 months, empties the trash after 30 days, deletes generated PDFs after 30 days, deletes accounts 7 days after their deletion was requested, resends failed mails, closes cases about deleted content and mails the admins a summary of new reports and warnings about many mails or a full database. On Mondays it mails a report of the last week to the address of the site: new accounts and recipes, page views, visitors and the top pages, compared to the week before.
+`/api/cron/daily` runs every night as Vercel cron (`src/lib/server/dailyJob.ts`). It sums up the page views per recipe and day (used for "Beliebt" on the home page and the statistics of a cookbook), deletes raw page views after 30 months, empties the trash after 30 days, deletes generated PDFs after 30 days, deletes removed entries of week planners after a day, deletes accounts 7 days after their deletion was requested, resends failed mails, closes cases about deleted content and mails the admins a summary of new reports and warnings about many mails or a full database. On Mondays it mails a report of the last week to the address of the site: new accounts and recipes, page views, visitors and the top pages, compared to the week before.
 
 ## Tracking
 

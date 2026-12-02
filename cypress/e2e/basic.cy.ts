@@ -21,3 +21,10 @@ it('Asks to sign in for the admin area', function () {
 	cy.location('pathname').should('eq', '/anmelden');
 	cy.get('input[type=email]').should('exist');
 });
+
+it('Explains the private week planner to guests', function () {
+	cy.visit('/wochenplan');
+	cy.contains('h1', 'Wochenplan');
+	cy.contains('nur für dich sichtbar');
+	cy.contains('a', 'Anmelden oder registrieren');
+});
