@@ -17,7 +17,7 @@ Leitlinie: so wenige Begriffe, Einstellungen und Rechte wie möglich. Wer nichts
 
 ## 2. Grundprinzipien
 
-1. **Alles ist öffentlich.** Es gibt keine privaten Rezepte oder Kochbücher und keine Sichtbarkeitseinstellung. Rechte regeln nur, **wer bearbeiten darf**.
+1. **Alles ist öffentlich.** Es gibt keine privaten Rezepte oder Kochbücher und keine Sichtbarkeitseinstellung. Rechte regeln nur, **wer bearbeiten darf**. Einzige Ausnahme ist der Wochenplan: Er ist ein Werkzeug, kein Inhalt, und nur für seine Mitglieder sichtbar (siehe [`spec-wochenplan.md`](spec-wochenplan.md)).
 2. **Rezepte gehören einem Kochbuch, nicht einer Person.** Jedes Rezept liegt in genau einem Kochbuch. Wer ein Kochbuch bearbeiten darf, darf alle Rezepte darin bearbeiten.
 3. **Jede Person bekommt beim Registrieren automatisch ein eigenes Kochbuch.** Man kann sofort Rezepte anlegen, ohne vorher etwas einzurichten.
 4. **Übernehmen heißt kopieren.** „In mein Kochbuch“ legt eine unabhängige Kopie an, die auf das Original verweist. Änderungen am Original ändern die Kopie nicht und umgekehrt.
