@@ -2,6 +2,7 @@
 	import type { RecipeSummary } from '#types';
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
+	import ArrowRight from '@lucide/svelte/icons/arrow-right';
 	import FilterChips from '#components/FilterChips.svelte';
 	import Hero from '#components/Hero.svelte';
 	import SearchField from '#components/SearchField.svelte';
@@ -14,6 +15,7 @@
 	import { jsonLdScript } from '#lib/recipeText.js';
 	import LandingLinks from '#components/LandingLinks.svelte';
 	import type { Landing } from '#lib/landings.js';
+	import { localToday } from '#lib/week.js';
 
 	let {
 		data
@@ -44,6 +46,19 @@
 				ownRecipes = list;
 				ownRecipesLoaded = true;
 			})
+			.catch(console.error);
+	});
+
+	// what is planned for today in the week planner, the day of the browser
+	let todayTitles = $state<string[]>([]);
+	$effect(() => {
+		if (!user) {
+			todayTitles = [];
+			return;
+		}
+		fetch(`/api/wochenplan/heute?datum=${localToday()}`)
+			.then((response) => response.json())
+			.then((result: { titles: string[] }) => (todayTitles = result.titles))
 			.catch(console.error);
 	});
 
@@ -95,6 +110,14 @@
 
 {#if !user}
 	<Hero recipes={data.popular} discoverHref="#rezepte" />
+{/if}
+
+{#if user && todayTitles.length}
+	<p class="today-plan">
+		<a href={resolve('/wochenplan/[[woche=week]]', {})}
+			>Heute: {todayTitles.join(', ')} <ArrowRight size="1em" aria-hidden="true" /></a
+		>
+	</p>
 {/if}
 
 <!-- one fixed place above the search for the switch or the first recipe, so that nothing moves
@@ -173,6 +196,22 @@
 {/if}
 
 <style>
+	.today-plan {
+		margin: 1.5rem 1.5rem 0;
+		text-align: center;
+	}
+	.today-plan a {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		max-width: 100%;
+		font-size: 0.9375rem;
+		color: var(--color-text-muted);
+		text-decoration: none;
+	}
+	.today-plan a:hover {
+		color: var(--color-text);
+	}
 	.explore {
 		max-width: 46rem;
 		margin: 3rem auto 0;

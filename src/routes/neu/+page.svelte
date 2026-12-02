@@ -26,7 +26,8 @@
 		form: { error?: string } | null;
 	} = $props();
 
-	let url = $state('');
+	// a link from the week planner, see „Ins Kochbuch importieren“
+	let url = $state(page.url.searchParams.get('url') ?? '');
 	let importing = $state(false);
 	let importError = $state<string | null>(null);
 	let imported = $state<ImportResult | null>(null);
@@ -167,7 +168,7 @@
 						aria-label="Link zum Rezept"
 						required
 						readonly={importing}
-						autofocus={page.url.searchParams.has('link')}
+						autofocus={page.url.searchParams.has('link') || page.url.searchParams.has('url')}
 					/>
 					<input type="hidden" name="cookbookId" value={data.cookbookId} />
 					<button type="submit" class="btn btn--primary" disabled={importing}>

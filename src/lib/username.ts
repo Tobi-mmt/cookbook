@@ -27,7 +27,8 @@ export const RESERVED_NAMES = new Set([
 	'system',
 	'verlauf',
 	'willkommen',
-	'widerspruch'
+	'widerspruch',
+	'wochenplan'
 ]);
 
 const UMLAUTS: Record<string, string> = { ä: 'ae', ö: 'oe', ü: 'ue', ß: 'ss' };

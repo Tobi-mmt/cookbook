@@ -10,6 +10,7 @@ import {
 	users
 } from './db/schema';
 import { transferCookbook } from './cookbooks';
+import { exportPlans, leaveAllPlans } from './mealPlans';
 import { releaseDate } from './users';
 import type { Storage } from './storage';
 import { purgeTrash } from './trash';
@@ -31,9 +32,12 @@ export const isLastAdmin = async (db: Database, userId: string) => {
 /**
  * Deletes an account: cookbooks without other editors go with it, shared ones keep their
  * recipes and get the editor who joined first as owner. The username stays blocked for six
- * months, recipes created by the person show "einer ehemaligen Person".
+ * months, recipes created by the person show "einer ehemaligen Person". Week planners are left
+ * the same way.
  */
 export const deleteAccount = async (db: Database, storage: Storage, userId: string) => {
+	await leaveAllPlans(db, userId);
+
 	const memberships = await db
 		.select({ cookbookId: cookbookEditors.cookbookId, role: cookbookEditors.role })
 		.from(cookbookEditors)
@@ -125,6 +129,7 @@ export const exportAccount = async (db: Database, userId: string) => {
 		cookbooks: ownCookbooks.map((cookbook) => ({
 			...cookbook,
 			recipes: recipeRows.filter((recipe) => recipe.cookbookId === cookbook.id)
-		}))
+		})),
+		weekPlanners: await exportPlans(db, userId)
 	};
 };

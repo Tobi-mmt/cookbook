@@ -6,9 +6,9 @@ import { createId } from './ids';
 import { renderMail, sendMail } from './mail';
 import { SITE_NAME } from '../site';
 
-const VALID_DAYS = 7;
+export const VALID_DAYS = 7;
 
-const hashToken = (token: string) => createHash('sha256').update(token).digest('base64url');
+export const hashToken = (token: string) => createHash('sha256').update(token).digest('base64url');
 
 /** Links can be used several times and by anybody who has them, until they expire or are revoked */
 export const createInvitation = async (
