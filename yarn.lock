@@ -1458,10 +1458,10 @@
     xdg-app-paths "5"
     zod "4.1.11"
 
-"@vercel/cli-config@0.4.0":
-  version "0.4.0"
-  resolved "https://registry.yarnpkg.com/@vercel/cli-config/-/cli-config-0.4.0.tgz#2556206f23b803cb0f41bf2cbb41434d3666afeb"
-  integrity sha512-7+DnWjfcHA/u2FjiPMknhlqZFmJZZq1qS5ziIxNH+3zNBo2U4NQjkJABKDGMZlLBlBLK94RXuA2dceC4SCFumA==
+"@vercel/cli-config@0.5.0":
+  version "0.5.0"
+  resolved "https://registry.yarnpkg.com/@vercel/cli-config/-/cli-config-0.5.0.tgz#3b8bf488fbc6d6f0f772bf67071c203cdb534a94"
+  integrity sha512-ERn+yBAmw/SpMRZnA1CAIUxG2RfA+KbQqLtN41AltXxZSyTDVHfXoZprmXrCVIEQmYdWOQ7grmfyESTAS+K7yA==
   dependencies:
     xdg-app-paths "5.1.0"
     zod "^4.6.6"
@@ -1481,11 +1481,11 @@
     execa "5.1.1"
 
 "@vercel/functions@^3.9.9":
-  version "3.12.1"
-  resolved "https://registry.yarnpkg.com/@vercel/functions/-/functions-3.12.1.tgz#00d5d78165bdd6f906360c1ef59af76bada8b23e"
-  integrity sha512-SuKIj/2jfPFoIOBQVv0EWyVa8gZH2hkzypncDwT7hK9p7LoazDmMSVPtN2Kd5TUPBIT7L7Bz3KwfN0+B2ISJMg==
+  version "3.13.0"
+  resolved "https://registry.yarnpkg.com/@vercel/functions/-/functions-3.13.0.tgz#f42640867e389f70c5a34312a0b388300a56ab7d"
+  integrity sha512-Hp0vWFhFGyOPQxtbXFeFIaE1YfY3VBgUD8M5rANGlNF6+E1JuED3nzir56mSWccyTbI8xXOSkp78WTHd3Ds3gg==
   dependencies:
-    "@vercel/oidc" "5.0.1"
+    "@vercel/oidc" "5.1.0"
 
 "@vercel/nft@^1.10.2":
   version "1.11.0"
@@ -1505,12 +1505,12 @@
     picomatch "^4.0.4"
     resolve-from "^5.0.0"
 
-"@vercel/oidc@5.0.1":
-  version "5.0.1"
-  resolved "https://registry.yarnpkg.com/@vercel/oidc/-/oidc-5.0.1.tgz#2898f87d931e52a6b460018ec6a6247a4394aa0b"
-  integrity sha512-AaJchX1vXUOJy8WsBFRqJ0nANcCzyPebYE5tu4Ld6WC0O4/bMQM9C5EmZrI0lrFXdcGcy2QyVmTma8GcncmTTw==
+"@vercel/oidc@5.1.0":
+  version "5.1.0"
+  resolved "https://registry.yarnpkg.com/@vercel/oidc/-/oidc-5.1.0.tgz#2398ba72bf57118b06d8a3fa0ae068c1ca5ff7d4"
+  integrity sha512-u7jSyOM33gBbBtkEqJ5zt3Nwgzb9g1tupcHiWCYO4D9UugJKS/H6y2xnZoeWJAS5kWMXy6cwOJlfi0bvTgwLtA==
   dependencies:
-    "@vercel/cli-config" "0.4.0"
+    "@vercel/cli-config" "0.5.0"
     "@vercel/cli-exec" "1.1.0"
 
 "@vercel/oidc@^3.6.1":
