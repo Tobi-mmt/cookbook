@@ -2,57 +2,57 @@
 # yarn lockfile v1
 
 
-"@better-auth/core@1.7.29":
-  version "1.7.29"
-  resolved "https://registry.yarnpkg.com/@better-auth/core/-/core-1.7.29.tgz#01ff79d2d89720d15e478af054750e9ef7674dfa"
-  integrity sha512-zLDC4nUtBz7t3uPM+TG6OukkALYQYi+IxWjBNX59ynSiyHomXLj0q2dDe6k61y3mFzhSAdDYhjZ/0D0W/LGcyw==
+"@better-auth/core@1.7.30":
+  version "1.7.30"
+  resolved "https://registry.yarnpkg.com/@better-auth/core/-/core-1.7.30.tgz#65287e45d42fffb66380a4bb0eec0163b7ade5d5"
+  integrity sha512-Pt9k3Ovf23BTkBIJWmcC0DQtnE+5tkL6Tw5mIRCBQcd3qEos+Bfac23FYYlRM+vN3h8T3Fk6vuAuUGdInPNV/w==
   dependencies:
     "@standard-schema/spec" "^1.1.0"
-    zod "^4.5.4"
+    zod "^4.6.6"
 
-"@better-auth/drizzle-adapter@1.7.29":
-  version "1.7.29"
-  resolved "https://registry.yarnpkg.com/@better-auth/drizzle-adapter/-/drizzle-adapter-1.7.29.tgz#a595980b7a97ff075c60cb1bdcb7ffb3ab0c01c0"
-  integrity sha512-CiIWG+ahxEhVAKgOVHoclzPFrDEGJhTOPk/CvHRCnFS/06bVdk/bTXFd4U5NUfjeXnaA5W2A4A2+zOMCR9walg==
+"@better-auth/drizzle-adapter@1.7.30":
+  version "1.7.30"
+  resolved "https://registry.yarnpkg.com/@better-auth/drizzle-adapter/-/drizzle-adapter-1.7.30.tgz#40ce3b4db57bca87e791c45924a4d8a76579d506"
+  integrity sha512-aj59o3KfdnzlgFpoCEg0cgLTCqxq0o5i9YGhjMb4d9csvCCxmIzO/4KA22d+qYtk4bFraFE4nscRQg1pcKbtWA==
 
-"@better-auth/kysely-adapter@1.7.29":
-  version "1.7.29"
-  resolved "https://registry.yarnpkg.com/@better-auth/kysely-adapter/-/kysely-adapter-1.7.29.tgz#7ed6914bb217824374fb5b6bd77d7219bf40e112"
-  integrity sha512-jPYkt84dAvsVTyBSEQ8o7hyYnpXxhvsa53AP8sRzvxC1M9BrBWFr+2YQposy+4SgfcPVJCbwlLhTl8YN8pAGqg==
+"@better-auth/kysely-adapter@1.7.30":
+  version "1.7.30"
+  resolved "https://registry.yarnpkg.com/@better-auth/kysely-adapter/-/kysely-adapter-1.7.30.tgz#cd52b7b876105614a930abae09ba3691e2b1031f"
+  integrity sha512-Nu/wJ0cWyzm6XNwlEJnyS8JkabwDGz5QAdXsxYcN3pUWZYYSLYI5pmeVpn32DS+0NTieachiaHYHNTQk9SjaMA==
 
-"@better-auth/memory-adapter@1.7.29":
-  version "1.7.29"
-  resolved "https://registry.yarnpkg.com/@better-auth/memory-adapter/-/memory-adapter-1.7.29.tgz#4e5e17be155f60d279f74e1dd5f19e08659c4849"
-  integrity sha512-uMqyezB5wNuB+E0MjDQwh8XxnJgrYB3kw4eDIWCeFDhxwEI/Vxop8Qz8MIu31BN21ivP01FAwuuTvegmRVRjuQ==
+"@better-auth/memory-adapter@1.7.30":
+  version "1.7.30"
+  resolved "https://registry.yarnpkg.com/@better-auth/memory-adapter/-/memory-adapter-1.7.30.tgz#f0ed36e24563d0a079532b92c5bd3c14b50f09d1"
+  integrity sha512-0I1KKw0nISSo0W8lwMPdZf8dv13vQ1AKlwpwoB+1L6UOBG5YjXjD1blePFNB9KGYDQ+FqS1Xt9xHIG5QtrbcUg==
 
-"@better-auth/mongo-adapter@1.7.29":
-  version "1.7.29"
-  resolved "https://registry.yarnpkg.com/@better-auth/mongo-adapter/-/mongo-adapter-1.7.29.tgz#105ac147c01035c3d92ede58514fb552a88bc39c"
-  integrity sha512-oTxEGVpqkGT1maS49+5l66+w1Ly9Qxe0rR1hZxM+j6csgBR/9jhhB4L+9MTUp7HensdFsFrahs8YJZ0AF4DSjw==
+"@better-auth/mongo-adapter@1.7.30":
+  version "1.7.30"
+  resolved "https://registry.yarnpkg.com/@better-auth/mongo-adapter/-/mongo-adapter-1.7.30.tgz#a008769b657b0ece28ecf90ea653e31208ed99ba"
+  integrity sha512-ShSBIT0PtmjMql4HWtGB/QhwE16eF9fRb3bqXz7gCf5nHIh1Qd5Vq+NotMiHWP7m8Mdqy67ftUHcw2bi69MQ6w==
 
-"@better-auth/passkey@1.7.29":
-  version "1.7.29"
-  resolved "https://registry.yarnpkg.com/@better-auth/passkey/-/passkey-1.7.29.tgz#56f38a3c08a2f487ec4f4cfd8e7c0274cd9b40b1"
-  integrity sha512-KEXLrEWik83dji9hdWoMlRIZIyZ6mDK19Mh2leZte4ClcymWk+fyMgd4uZZvwn/QMlFqX5ZUykj4rUCp8/1N4w==
+"@better-auth/passkey@1.7.30":
+  version "1.7.30"
+  resolved "https://registry.yarnpkg.com/@better-auth/passkey/-/passkey-1.7.30.tgz#e45591d6ed9c23691f51462b3e71de8e39cd59f1"
+  integrity sha512-5xdxpHHR8FEA5jMMQ03dHaLCcxPYWlS9UsxxYHyUJwjN7ux/VYnULY4F6cw1b0ibyEGH5YuOkB+/z6T8XLN/4Q==
   dependencies:
     "@simplewebauthn/browser" "^13.3.0"
     "@simplewebauthn/server" "^13.3.2"
-    zod "^4.5.4"
+    zod "^4.6.6"
 
-"@better-auth/prisma-adapter@1.7.29":
-  version "1.7.29"
-  resolved "https://registry.yarnpkg.com/@better-auth/prisma-adapter/-/prisma-adapter-1.7.29.tgz#187219c7d60d730b4622673ab6adca6602284ca7"
-  integrity sha512-0hslQE28c8CF3p1hIf1D/vVBQOm8DO40JLPV4uGLXSZlB1wqmuLOBOZ7wbPiw2NHggJm8WBRbO1WJ9JYL7ROYQ==
+"@better-auth/prisma-adapter@1.7.30":
+  version "1.7.30"
+  resolved "https://registry.yarnpkg.com/@better-auth/prisma-adapter/-/prisma-adapter-1.7.30.tgz#bf6ee5d07253a502ea25029f94802020d199c24a"
+  integrity sha512-PwdWdJrhe51dH5SX1h0LvLVMao9IXEfeXhGGCGmEk9cOTC9wCUT/N16xditxFDSnehkFIJoeyoy3dj3HFu2FwQ==
 
-"@better-auth/telemetry@1.7.29":
-  version "1.7.29"
-  resolved "https://registry.yarnpkg.com/@better-auth/telemetry/-/telemetry-1.7.29.tgz#23eff955b5f9b37138afe3f10e714c0cda731e6c"
-  integrity sha512-0XVUsU6Gr+v0QaF6VK9Lu+EOn/fMLCWR/YvCXSZvoqimn7+8WDXNdJcfREXCIaLTnDDmS8a+lFNNzBVQt+3r2w==
+"@better-auth/telemetry@1.7.30":
+  version "1.7.30"
+  resolved "https://registry.yarnpkg.com/@better-auth/telemetry/-/telemetry-1.7.30.tgz#6ae687caf00cc1b6a285bad793b2ce403afd2531"
+  integrity sha512-lTHM9/lDjzJ8qXgYH6TxcrPJ0yPKOZuQxFwNjTt7aaKi6iv4yP7szc/tHycswieg+ePhiSjBkqmzJLI5QbGllA==
 
-"@better-auth/utils@0.5.1":
-  version "0.5.1"
-  resolved "https://registry.yarnpkg.com/@better-auth/utils/-/utils-0.5.1.tgz#9439024dddc094cdab5f06f601a1ac32c56b66d3"
-  integrity sha512-WETqw5vQ52uQ/xwWR4E8rTgT6fDEr/wnS+otDNkBCa/69281FCF32OKDdQUcahMCnjsvqXBNiEvAQHFB0EVRRg==
+"@better-auth/utils@0.5.2":
+  version "0.5.2"
+  resolved "https://registry.yarnpkg.com/@better-auth/utils/-/utils-0.5.2.tgz#27d9b0f9adca9c1e398db89e1d61998f496d490a"
+  integrity sha512-EGmQ2H+kKxmGoCZdRJTwQXQfTxN7N8x+ILYxRv42EscBNtHIyvSTRzeB/8GNfq26O3AK0ypqGhLc2cVQAyw7og==
   dependencies:
     "@noble/hashes" "^2.0.1"
 
@@ -1701,19 +1701,19 @@ bcrypt-pbkdf@^1.0.0:
   dependencies:
     tweetnacl "^0.14.3"
 
-better-auth@1.7.29:
-  version "1.7.29"
-  resolved "https://registry.yarnpkg.com/better-auth/-/better-auth-1.7.29.tgz#d2044841c3f057fd0041260a80600eec57d1f397"
-  integrity sha512-UuLwvDBfg3dNMNfV8lubu13LNLhLtHMZbUVAn9nkTQ/a2pk+Keto+U7ZXbiP3k98GZ+fYWc/HX8Rv81iA+wGvg==
+better-auth@1.7.30:
+  version "1.7.30"
+  resolved "https://registry.yarnpkg.com/better-auth/-/better-auth-1.7.30.tgz#4e1f4ed3814bf00e28b2e6961457308a3f96c862"
+  integrity sha512-bUt7ZTJzSMkfWRclG1BQavhI4JQnPyucsnL35e27se8n6hUcr7j08oZ7bO4jiT7A58D/4iQLF0d4+u2i/0ifeA==
   dependencies:
-    "@better-auth/core" "1.7.29"
-    "@better-auth/drizzle-adapter" "1.7.29"
-    "@better-auth/kysely-adapter" "1.7.29"
-    "@better-auth/memory-adapter" "1.7.29"
-    "@better-auth/mongo-adapter" "1.7.29"
-    "@better-auth/prisma-adapter" "1.7.29"
-    "@better-auth/telemetry" "1.7.29"
-    "@better-auth/utils" "0.5.1"
+    "@better-auth/core" "1.7.30"
+    "@better-auth/drizzle-adapter" "1.7.30"
+    "@better-auth/kysely-adapter" "1.7.30"
+    "@better-auth/memory-adapter" "1.7.30"
+    "@better-auth/mongo-adapter" "1.7.30"
+    "@better-auth/prisma-adapter" "1.7.30"
+    "@better-auth/telemetry" "1.7.30"
+    "@better-auth/utils" "0.5.2"
     "@better-fetch/fetch" "1.3.3"
     "@noble/ciphers" "^2.2.0"
     "@noble/hashes" "^2.2.0"
@@ -1722,7 +1722,7 @@ better-auth@1.7.29:
     jose "^6.2.3"
     kysely "^0.28.17 || ^0.29.0"
     nanostores "^1.3.0"
-    zod "^4.5.4"
+    zod "^4.6.6"
 
 better-call@1.4.6:
   version "1.4.6"
@@ -4350,7 +4350,7 @@ zod@4.1.11:
   resolved "https://registry.yarnpkg.com/zod/-/zod-4.1.11.tgz#4aab62f76cfd45e6c6166519ba31b2ea019f75f5"
   integrity sha512-WPsqwxITS2tzx1bzhIKsEs19ABD5vmCVa4xBo2tq/SrV4RNZtfws1EnCWQXM6yh8bD08a1idvkB5MZSBiZsjwg==
 
-zod@^4.5.4, zod@^4.6.5, zod@^4.6.6:
+zod@^4.6.5, zod@^4.6.6:
   version "4.6.7"
   resolved "https://registry.yarnpkg.com/zod/-/zod-4.6.7.tgz#e806cf64a7f4e37635ce9f2f52c04c3766f75e5b"
   integrity sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==
