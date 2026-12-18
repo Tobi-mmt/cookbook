@@ -1458,10 +1458,10 @@
     xdg-app-paths "5"
     zod "4.1.11"
 
-"@vercel/cli-config@0.5.0":
-  version "0.5.0"
-  resolved "https://registry.yarnpkg.com/@vercel/cli-config/-/cli-config-0.5.0.tgz#3b8bf488fbc6d6f0f772bf67071c203cdb534a94"
-  integrity sha512-ERn+yBAmw/SpMRZnA1CAIUxG2RfA+KbQqLtN41AltXxZSyTDVHfXoZprmXrCVIEQmYdWOQ7grmfyESTAS+K7yA==
+"@vercel/cli-config@0.6.1":
+  version "0.6.1"
+  resolved "https://registry.yarnpkg.com/@vercel/cli-config/-/cli-config-0.6.1.tgz#ecc7e1f0950fcc0f41943d89e4d0cffd2caa8ee1"
+  integrity sha512-2hW9CjHi0Ry+94F6BKIqVJg3s5X9Pe80AOHns3lNHaM3R/GLh5xVsOi0sY2uo97Vd6F50OmKaYKYt12BdMF5Ww==
   dependencies:
     xdg-app-paths "5.1.0"
     zod "^4.6.6"
@@ -1473,19 +1473,19 @@
   dependencies:
     execa "5.1.1"
 
-"@vercel/cli-exec@1.1.0":
-  version "1.1.0"
-  resolved "https://registry.yarnpkg.com/@vercel/cli-exec/-/cli-exec-1.1.0.tgz#34a89d7e9681fcd208bcf8bf03951a89652851c8"
-  integrity sha512-g7i9LUiBddzrXTi26DzMMbqcFGsKT++2f4ju+JjCVdpMFzVQz/K2eoossmvq0Ca7KryE4hpHcSAE2vY8fWct5Q==
+"@vercel/cli-exec@2.0.2":
+  version "2.0.2"
+  resolved "https://registry.yarnpkg.com/@vercel/cli-exec/-/cli-exec-2.0.2.tgz#17ae4aa75b82fbd3d362ded7af6586c05c0e7336"
+  integrity sha512-aHF6cO0yruJlX3qAQ3PvPMmOE089gIeWCMFmfqSXOpFPtBaHkh8Tdf2+k7dFDW8qzjWNpG9i7vFNrsYO2m8ywA==
   dependencies:
     execa "5.1.1"
 
-"@vercel/functions@^3.9.9":
-  version "3.13.0"
-  resolved "https://registry.yarnpkg.com/@vercel/functions/-/functions-3.13.0.tgz#f42640867e389f70c5a34312a0b388300a56ab7d"
-  integrity sha512-Hp0vWFhFGyOPQxtbXFeFIaE1YfY3VBgUD8M5rANGlNF6+E1JuED3nzir56mSWccyTbI8xXOSkp78WTHd3Ds3gg==
+"@vercel/functions@^4.0.0":
+  version "4.0.5"
+  resolved "https://registry.yarnpkg.com/@vercel/functions/-/functions-4.0.5.tgz#23b76eedb7ffde440d3fdd6b31b490c804626acf"
+  integrity sha512-xyeQAyd7veL+lgiVce58qmfogR4W5t24X+pm/7+q3EFn7J45UtXxDHg27u2KCr4eX7/560haMi9wZpyntgKNHw==
   dependencies:
-    "@vercel/oidc" "5.1.0"
+    "@vercel/oidc" "6.0.5"
 
 "@vercel/nft@^1.10.2":
   version "1.11.0"
@@ -1505,13 +1505,13 @@
     picomatch "^4.0.4"
     resolve-from "^5.0.0"
 
-"@vercel/oidc@5.1.0":
-  version "5.1.0"
-  resolved "https://registry.yarnpkg.com/@vercel/oidc/-/oidc-5.1.0.tgz#2398ba72bf57118b06d8a3fa0ae068c1ca5ff7d4"
-  integrity sha512-u7jSyOM33gBbBtkEqJ5zt3Nwgzb9g1tupcHiWCYO4D9UugJKS/H6y2xnZoeWJAS5kWMXy6cwOJlfi0bvTgwLtA==
+"@vercel/oidc@6.0.5":
+  version "6.0.5"
+  resolved "https://registry.yarnpkg.com/@vercel/oidc/-/oidc-6.0.5.tgz#16c9f022fe94eae78f79bc56a4d4b49a0d87a3ff"
+  integrity sha512-frCQiD5rDju6uRC1ITbF7T3rqkyejazmN6CpEyGe9ezJk0mpVhZ6MV1LEdpp6v6WBvJq41JhzEdfqu8v5kPH1g==
   dependencies:
-    "@vercel/cli-config" "0.5.0"
-    "@vercel/cli-exec" "1.1.0"
+    "@vercel/cli-config" "0.6.1"
+    "@vercel/cli-exec" "2.0.2"
 
 "@vercel/oidc@^3.6.1":
   version "3.8.10"
