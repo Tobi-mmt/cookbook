@@ -2895,9 +2895,9 @@ is-unicode-supported@^0.1.0:
   integrity sha512-knxG2q4UC3u8stRGyAVJCOdxFmv5DZiRcdlIaAQXAbSfJya+OhopNotLQrstBhququ4ZpuKbDc/8S6mgXgPFPw==
 
 isbot@^5.2.2:
-  version "5.2.5"
-  resolved "https://registry.yarnpkg.com/isbot/-/isbot-5.2.5.tgz#2dc1f350fa92096ab65df8680854590b9accece8"
-  integrity sha512-gspMa/NLiRYqjwiqbvtnUdqNTkeERrELY3L8ZmVmpqiX0k28zyu9mrMYNNQACbhUhIVaD4kVlTmoCIb0/9FUFA==
+  version "5.2.6"
+  resolved "https://registry.yarnpkg.com/isbot/-/isbot-5.2.6.tgz#1d56496ad4f04f74ece19b1a2811beb4e3d0ea19"
+  integrity sha512-o2QvNgpEkbUBUiFaQ0rJyFV4ZArNNFalAFqbK0fKMLAs4icBnDYZQGpwF1jg4IkwlTE6DVcFSJBg9SnXS4fNWw==
 
 isexe@^2.0.0:
   version "2.0.0"
