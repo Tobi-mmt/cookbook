@@ -1,7 +1,7 @@
 # Local database for development: podman compose up -d
 services:
   postgres:
-    image: postgres:18
+    image: postgres:19
     environment:
       POSTGRES_USER: cookbook
       POSTGRES_PASSWORD: cookbook
