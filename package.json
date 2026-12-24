@@ -65,7 +65,7 @@
 		"@lucide/svelte": "^1.56.0",
 		"@myriaddreamin/typst-ts-node-compiler": "0.7.0",
 		"@vercel/blob": "^2.8.0",
-		"@vercel/functions": "^3.9.9",
+		"@vercel/functions": "^4.0.0",
 		"altcha-lib": "2.10.0",
 		"better-auth": "1.7.31",
 		"better-call": "1.4.9",
