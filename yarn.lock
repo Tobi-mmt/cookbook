@@ -857,9 +857,9 @@
   integrity sha512-llBRm4dT4Z89aRsm6u2oEZ8tfwL/2l6BwpZ7JcyieouniDECM5AqNgr/y08zalEIvW3RSK4upYyybDcmjXqAow==
 
 "@lucide/svelte@^1.56.0":
-  version "1.94.0"
-  resolved "https://registry.yarnpkg.com/@lucide/svelte/-/svelte-1.94.0.tgz#c0a070fe50f39ef7d6483032d64432fa9397114d"
-  integrity sha512-mS8AiC38M0lZ25gve4k4Fyw9K5ATWZlcbTOSRoaXsxqXTcVH0Xkxek7Pdk84Kac3sl7FXQn1wK/ItvCFD4ufyg==
+  version "1.96.0"
+  resolved "https://registry.yarnpkg.com/@lucide/svelte/-/svelte-1.96.0.tgz#0ae4a2a31827d5111e1d21b4831f4be4cab8db8b"
+  integrity sha512-09vECdzXYnTJjpWJ4UXd0o8ASHncTxHi8nF9RyIx/E0s8JK51PQIbr2+Unbu8PpnDDR7PJmDEb9CktdepF/ulA==
 
 "@mapbox/node-pre-gyp@^2.0.0":
   version "2.0.3"
